@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img src="../icons/icon48.png" alt="Nexora logo" class="logo" />
+      <h1 class="title">Nexora</h1>
+    </header>
+
+    <main class="main">
+      <!-- Current page info -->
+      <section class="card" id="page-info-card">
+        <p class="card-label">Current page</p>
+        <p class="card-value" id="page-title">—</p>
+        <p class="card-url" id="page-url">—</p>
+      </section>
+
+      <!-- Primary action -->
+      <button class="btn btn-primary" id="toggle-sidebar-btn">
+        Open Sidebar
+      </button>
+
+      <!-- Settings row -->
+      <section class="settings-row">
+        <label class="setting-label" for="theme-select">Theme</label>
+        <select class="setting-select" id="theme-select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </section>
+
+      <section class="settings-row">
+        <label class="setting-label" for="sidebar-toggle">Sidebar enabled</label>
+        <label class="switch">
+          <input type="checkbox" id="sidebar-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>v1.0.0</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

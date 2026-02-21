@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora Sidebar</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <!-- ── Header ──────────────────────────────────────────────────────────── -->
+    <header class="sidebar-header">
+      <div class="sidebar-header-left">
+        <img src="../icons/icon32.png" alt="Nexora" class="sidebar-logo" />
+        <span class="sidebar-title">Nexora</span>
+      </div>
+      <button class="icon-btn close-btn" id="close-btn" title="Close sidebar">
+        &#x2715;
+      </button>
+    </header>
+
+    <!-- ── Tab bar ─────────────────────────────────────────────────────────── -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="chat">Chat</button>
+      <button class="tab-btn" data-tab="summary">Summary</button>
+      <button class="tab-btn" data-tab="tools">Tools</button>
+    </nav>
+
+    <!-- ── Tab panels ──────────────────────────────────────────────────────── -->
+    <main class="panels">
+
+      <!-- Chat panel -->
+      <section class="panel active" id="panel-chat">
+        <div class="message-list" id="message-list">
+          <div class="message assistant">
+            <div class="message-bubble">Hi! How can I help you with this page?</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            placeholder="Ask something about this page…"
+            rows="1"
+          ></textarea>
+          <button class="icon-btn send-btn" id="send-btn" title="Send">&#x27A4;</button>
+        </div>
+      </section>
+
+      <!-- Summary panel -->
+      <section class="panel" id="panel-summary">
+        <div class="panel-body">
+          <button class="btn btn-primary" id="summarize-btn">Summarize this page</button>
+          <div class="summary-output" id="summary-output">
+            <p class="placeholder-text">Click the button to generate a summary of the current page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools panel -->
+      <section class="panel" id="panel-tools">
+        <div class="panel-body tools-grid">
+          <button class="tool-card" id="tool-copy-text">
+            <span class="tool-icon">&#x2398;</span>
+            <span class="tool-name">Copy page text</span>
+          </button>
+          <button class="tool-card" id="tool-highlight">
+            <span class="tool-icon">&#x1F4CC;</span>
+            <span class="tool-name">Highlight selection</span>
+          </button>
+          <button class="tool-card" id="tool-screenshot">
+            <span class="tool-icon">&#x1F4F7;</span>
+            <span class="tool-name">Screenshot</span>
+          </button>
+          <button class="tool-card" id="tool-share">
+            <span class="tool-icon">&#x1F517;</span>
+            <span class="tool-name">Share link</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="sidebar.js"></script>
+  </body>
+</html>

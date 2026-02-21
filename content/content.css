@@ -1,0 +1,12 @@
+/**
+ * content/content.css
+ *
+ * Styles injected into the host page alongside content.js.
+ * Keep rules narrowly scoped to the extension's own injected elements
+ * (prefixed with #nexora-) to avoid polluting host-page styles.
+ */
+
+/* Smooth body margin transition when sidebar opens/closes */
+body {
+  transition: margin-right 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
