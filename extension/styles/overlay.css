@@ -1,0 +1,33 @@
+/*
+ * Nexora Overlay — Base Host Element Styles
+ *
+ * These styles apply to the shadow host element (#nexora-shadow-host) itself,
+ * which lives in the main document DOM. The inner panel styles are injected
+ * directly into the Shadow DOM in overlay.js.
+ *
+ * This file is kept minimal intentionally — we don't want to accidentally
+ * affect the host page's layout with our styles.
+ */
+
+#nexora-shadow-host {
+  /* Ensure our overlay is always on top of everything */
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 340px !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important;
+
+  /* Remove any inherited styles */
+  font-size: initial;
+  line-height: initial;
+  color: initial;
+  background: transparent;
+
+  /* Transition is controlled by JS */
+  pointer-events: none;
+
+  /* Prevent the host page from shrinking our overlay */
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+}

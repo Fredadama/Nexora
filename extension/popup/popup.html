@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .header {
+      background: #0f172a;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 28px; height: 28px;
+      background: #22c55e;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: white;
+    }
+    .logo-text { font-weight: 700; font-size: 16px; color: white; letter-spacing: -0.3px; }
+
+    .body { padding: 16px; }
+
+    /* Status states */
+    .state { display: none; }
+    .state.active { display: block; }
+
+    /* Idle state */
+    .idle-icon { font-size: 36px; text-align: center; margin-bottom: 10px; }
+    .idle-title { font-size: 14px; font-weight: 600; color: #374151; text-align: center; margin-bottom: 6px; }
+    .idle-desc { font-size: 12px; color: #6b7280; text-align: center; line-height: 1.5; }
+
+    /* Active state (product detected) */
+    .active-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #dcfce7; color: #15803d;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+
+    .product-title { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 8px; line-height: 1.4; }
+    .product-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .product-price { font-size: 20px; font-weight: 700; }
+    .product-vendor { font-size: 12px; color: #6b7280; }
+
+    .savings-block {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .savings-label { font-size: 11px; color: #15803d; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .savings-value { font-size: 20px; font-weight: 700; color: #15803d; }
+
+    .toggle-btn {
+      width: 100%; padding: 9px;
+      background: #0f172a; color: white;
+      border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .toggle-btn:hover { background: #1e293b; }
+    .toggle-btn.hide-mode { background: #f3f4f6; color: #374151; }
+    .toggle-btn.hide-mode:hover { background: #e5e7eb; }
+
+    /* Settings */
+    .settings { padding: 12px 16px; border-top: 1px solid #f3f4f6; }
+    .settings-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #9ca3af; margin-bottom: 10px; }
+
+    .setting-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .setting-label { font-size: 12px; color: #374151; }
+
+    /* Toggle switch */
+    .switch { position: relative; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: #d1d5db; border-radius: 999px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute;
+      width: 14px; height: 14px;
+      left: 3px; top: 3px;
+      background: white; border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    input:checked + .slider { background: #22c55e; }
+    input:checked + .slider:before { transform: translateX(16px); }
+
+    .footer {
+      padding: 10px 16px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 11px; color: #9ca3af;
+      text-align: center;
+    }
+    .footer a { color: #6b7280; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-mark">N</div>
+    <div class="logo-text">Nexora</div>
+  </div>
+
+  <div class="body">
+    <!-- State: idle (browsing a non-product page) -->
+    <div class="state" id="state-idle">
+      <div class="idle-icon">🛒</div>
+      <div class="idle-title">Ready to save you money</div>
+      <div class="idle-desc">Browse any supplier website and Nexora will automatically detect products and find better pricing.</div>
+    </div>
+
+    <!-- State: product detected -->
+    <div class="state" id="state-active">
+      <div class="active-chip"><span class="dot"></span> Product detected</div>
+      <div class="product-title" id="popup-product-title">Loading...</div>
+      <div class="product-meta">
+        <span class="product-price" id="popup-product-price">—</span>
+        <span class="product-vendor" id="popup-product-vendor"></span>
+      </div>
+      <div class="savings-block" id="popup-savings-block" style="display:none;">
+        <div class="savings-label">Potential savings</div>
+        <div class="savings-value" id="popup-savings-value">$0.00</div>
+      </div>
+      <button class="toggle-btn" id="popup-toggle-btn">Show Comparison Panel</button>
+    </div>
+  </div>
+
+  <div class="settings">
+    <div class="settings-title">Settings</div>
+    <div class="setting-row">
+      <span class="setting-label">Extension enabled</span>
+      <label class="switch">
+        <input type="checkbox" id="setting-enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Auto-show panel</span>
+      <label class="switch">
+        <input type="checkbox" id="setting-autoshow" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://nexora.app" target="_blank">nexora.app</a> · v1.0.0
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
